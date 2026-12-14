@@ -1,5 +1,8 @@
+export type SkillIconKey = "cloud" | "server" | "code" | "users";
+
 export type SkillGroup = {
   category: string;
+  icon: SkillIconKey;
   items: string[];
 };
 
@@ -12,6 +15,7 @@ export type ExperienceItem = {
 
 export type ProjectItem = {
   title: string;
+  type: string;
   description: string;
   techStack: string[];
   githubLink: string;
@@ -21,6 +25,9 @@ export type ProjectItem = {
 export type CertificationItem = {
   name: string;
   provider: string;
+  issued: string;
+  summary?: string;
+  skills?: string[];
   link: string;
   previewSrc?: string;
   previewType?: "pdf" | "image";
@@ -32,11 +39,13 @@ export const profile = {
   firstName: "Wilson Kevin",
   lastName: "Ngatia",
   initials: "WKN",
-  headline: "Tech Professional",
+  brand: "wkn.dev",
+  headline: "Cloud & IT Systems Specialist",
+  status: "Open to IT Support, Cloud & Junior Dev roles",
   location: "Karatina, Nyeri, Kenya",
   summary:
-    "Motivated and adaptable aspiring tech professional with hands-on exposure to computer fundamentals and introductory cloud technologies.",
-  tagline: "Problem Solver. Builder. Learner.",
+    "AWS re/Start Graduate and IT systems operator with hands-on experience in CCTV/server-room monitoring, Linux, hardware troubleshooting, and full-stack web development.",
+  tagline: "Systems. Cloud. Software.",
   email: "wilsonkevinngatia@gmail.com",
   phone: "+254717854140",
   github: "https://github.com/wilson-kevinngatia",
@@ -46,78 +55,92 @@ export const profile = {
 
 export const skills: SkillGroup[] = [
   {
-    category: "IT Support & Systems 🛠️",
+    category: "Cloud & Infrastructure",
+    icon: "cloud",
     items: [
+      "AWS Cloud",
+      "Cloud Services",
+      "Linux",
+      "IT Fundamentals",
+      "Networking Basics",
+    ],
+  },
+  {
+    category: "IT Support & Systems",
+    icon: "server",
+    items: [
+      "CCTV & NVR/DVR Monitoring",
+      "Access Control Systems",
       "Hardware Troubleshooting",
       "Software Installation",
-      "Linux",
       "Microsoft Suite",
     ],
   },
   {
-    category: "Software Development & Technical Tools 💻",
-    items: ["Python", "Web Development", "MySQL", "HTML/CSS"],
-  },
-  {
-    category: "Cloud & Databases ☁️",
+    category: "Software & Databases",
+    icon: "code",
     items: [
-      "Cloud Computing",
+      "Python",
+      "Next.js / React",
+      "TypeScript",
       "MySQL",
-      "Backend Development",
-      "Database Management",
+      "HTML / CSS",
+      "Backend APIs",
     ],
   },
   {
-    category: "Soft Skills 🤝",
+    category: "Core Strengths",
+    icon: "users",
     items: [
-      "Communication",
+      "Incident Reporting",
       "Problem Solving",
-      "Adaptability",
       "Team Collaboration",
-      "Time Management",
-      "Willingness to Learn",
+      "Technical Communication",
+      "Adaptability",
     ],
   },
 ];
 
 export const experiences: ExperienceItem[] = [
   {
-    role: "Security Guard",
-    company: "Hatari security services",
-    period: "2020 - Present",
+    role: "CCTV & Security Systems Operator",
+    company: "Hatari Security Services",
+    period: "2020 – Present",
     highlights: [
-      "Access Control and Monitoring",
-      "Ensuring the safety of personnel, property, and assets",
-      "Maintaining Incident reports",
-      "Conducting patrols and inspections",
+      "Monitor live and recorded CCTV surveillance feeds from the central control/server room to identify anomalies, unauthorized access, and security risks in real time.",
+      "Manage facility and server room access control, verifying authorization and maintaining accurate entry/exit logs to protect personnel, equipment, and critical assets.",
+      "Perform routine health checks on CCTV cameras, NVR/DVR recording servers, and monitoring stations, flagging and escalating hardware or connectivity issues promptly to minimize downtime.",
+      "Compile detailed incident reports, audit logs, and shift handover documentation to maintain full traceability and compliance with security procedures.",
     ],
   },
   {
     role: "Computer Lab Assistant",
     company: "Antioch Baptist Church Computer Labs",
-    period: "2018 - 2019",
+    period: "2018 – 2019",
     highlights: [
-      "Ensure user satisfaction and retention by providing responsive tech support",
-      "Deliver computer application training to enhance user proficiency",
-      "Troubleshoot, install and configure hardware systems",
-      "Actively involved in church website development, focusing on backend and databases",
+      "Provided responsive first-line technical support to lab users, improving uptime and user satisfaction.",
+      "Delivered hands-on computer application training to strengthen user proficiency.",
+      "Troubleshot, installed, and configured desktop hardware, peripherals, and operating systems.",
+      "Contributed to church website development with a focus on backend logic and MySQL database management.",
     ],
   },
 ];
 
 export const projects: ProjectItem[] = [
   {
-    title: "Uplift_One 🎥",
+    title: "Uplift_One",
+    type: "Web Application",
     description:
-      "Privacy-first platform that enables the creation and management of AA-style meetings while prioritizing anonymity, trust, and user safety.",
+      "Privacy-first platform for creating and managing AA-style support meetings, built around anonymity, real-time video/audio, and user safety.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "WebRTC"],
     githubLink: "https://github.com/wilson-kevinngatia/uplift_one",
     demoLink: "https://uplift-one.vercel.app",
   },
   {
-    title: "FundiConnect 🤝",
+    title: "FundiConnect",
+    type: "Hackathon Project",
     description:
-      "Modern service marketplace platform built during Power Learn Project bootcamp, connecting customers with trusted service providers using AI-powered matching and real-time location services.",
+      "Service marketplace platform built during the Power Learn Project bootcamp, connecting customers with trusted local service providers via AI-powered matching and real-time location services.",
     techStack: ["React", "AI Integration", "Location Services", "Backend APIs"],
     githubLink: "https://github.com/wilson-kevinngatia/fundiconnect",
   },
@@ -125,8 +148,21 @@ export const projects: ProjectItem[] = [
 
 export const certifications: CertificationItem[] = [
   {
+    name: "AWS re/Start Graduate",
+    provider: "Amazon Web Services Training & Certification",
+    issued: "Sep 2025",
+    summary:
+      "Completed scenario-based training and hands-on labs covering AWS Cloud, Linux, IT fundamentals, and cloud operations.",
+    skills: ["AWS Cloud", "Cloud Services", "IT Fundamentals", "Linux"],
+    link: "https://www.credly.com/badges/168a06ee-38a1-4954-8ee2-69cebca130b9/public_url",
+    ctaLabel: "Verify on Credly",
+  },
+  {
     name: "AI for Software Engineering",
     provider: "Power Learn Project",
+    issued: "Aug 2025",
+    summary:
+      "Practical software engineering bootcamp integrating AI workflows, full-stack web development, and team hackathon delivery.",
     link: "/certificates/wilson%20AI%20for%20Software%20Engineering%20certificate.pdf",
     previewSrc:
       "/certificates/wilson%20AI%20for%20Software%20Engineering%20certificate.pdf",
@@ -135,18 +171,14 @@ export const certifications: CertificationItem[] = [
   },
   {
     name: "ALX AI Starter Kit",
-    provider: "ALX africa",
+    provider: "ALX Africa",
+    issued: "2025",
+    summary:
+      "Foundational program on applied AI tools, prompt engineering, and modern digital productivity workflows.",
     link: "/certificates/113-alx-ai-starter-kit-certificate-wilson-kevin-ngatia.png",
     previewSrc:
       "/certificates/113-alx-ai-starter-kit-certificate-wilson-kevin-ngatia.png",
     previewType: "image",
     ctaLabel: "Preview Certificate",
   },
-  {
-    name: "Cloud Practitioner Certification",
-    provider: "Ajira Digital Programme",
-    link: "https://www.credly.com/badges/168a06ee-38a1-4954-8ee2-69cebca130b9/public_url",
-    ctaLabel: "Verify on Credly",
-  },
 ];
-

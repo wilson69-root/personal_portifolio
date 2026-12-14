@@ -445,35 +445,44 @@ export async function POST(req: Request) {
     } else if (
       lastMessage.includes("skill") ||
       lastMessage.includes("stack") ||
-      lastMessage.includes("tech")
+      lastMessage.includes("tech") ||
+      lastMessage.includes("aws") ||
+      lastMessage.includes("cloud")
     ) {
       reply =
-        "Wilson is proficient in **Python**, **Web Development (Next.js, React)**, **MySQL**, and **Linux**. He also has strong IT support skills like hardware troubleshooting. 💻";
+        "Wilson is an **AWS re/Start Graduate** skilled in **AWS Cloud**, **Linux**, **CCTV & NVR/DVR Monitoring**, **Hardware Troubleshooting**, **Python**, **Next.js / React**, and **MySQL**.";
     } else if (
       lastMessage.includes("project") ||
       lastMessage.includes("work") ||
       lastMessage.includes("built")
     ) {
       reply =
-        "He has built some cool projects!\n\n1. **Uplift_One**: A privacy-first AA meeting platform.\n2. **FundiConnect**: An AI-powered service marketplace.\n\nCheck the Projects section for more! 🚀";
+        "He has built two featured projects:\n\n1. **Uplift_One**: A privacy-first AA-style meeting platform built with Next.js, TypeScript, and WebRTC.\n2. **FundiConnect**: An AI-powered local service marketplace built with React.\n\nCheck the Projects section for links and demos.";
     } else if (
       lastMessage.includes("contact") ||
       lastMessage.includes("email") ||
       lastMessage.includes("reach")
     ) {
-      reply = `You can reach Wilson at **${profile.email}** or call **${profile.phone}**. 📧`;
+      reply = `You can reach Wilson at **${profile.email}** or call **${profile.phone}**.`;
     } else if (
       lastMessage.includes("experience") ||
       lastMessage.includes("job")
     ) {
       reply =
-        "Wilson has been a **Security Guard** at Hatari security services since 2020, and was a **Computer Lab Assistant** at Antioch Baptist Church (2018-2019). 💼";
+        "Wilson has worked as a **CCTV & Security Systems Operator** at Hatari Security Services (2020–Present), monitoring control/server-room surveillance and access control systems, and previously as a **Computer Lab Assistant** at Antioch Baptist Church Computer Labs (2018–2019).";
+    } else if (
+      lastMessage.includes("cert") ||
+      lastMessage.includes("badge") ||
+      lastMessage.includes("education")
+    ) {
+      reply =
+        "Wilson holds **AWS re/Start Graduate** (Amazon Web Services, Sep 2025), **AI for Software Engineering** (Power Learn Project, Aug 2025), and **ALX AI Starter Kit** (ALX Africa).";
     } else if (
       lastMessage.includes("cv") ||
       lastMessage.includes("resume") ||
       lastMessage.includes("curriculum")
     ) {
-      reply = `Sure! You can view and download Wilson's full CV here: [View CV](${profile.cvPath}) 📄`;
+      reply = `You can view and download Wilson's full CV here: [View CV](${profile.cvPath})`;
     }
 
     return NextResponse.json({ content: reply });

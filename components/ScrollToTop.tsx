@@ -23,7 +23,7 @@ const ScrollToTop: FC = () => {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 left-8 z-40 w-12 h-12 flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all shadow-lg"
+          className="fixed bottom-8 left-8 z-40 w-11 h-11 flex items-center justify-center border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all shadow-lg"
           aria-label="Scroll to top"
         >
           <ChevronUp size={24} />

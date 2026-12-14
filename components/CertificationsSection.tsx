@@ -1,7 +1,7 @@
 "use client";
 
 import { type FC, useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, ExternalLink, Eye, X } from "lucide-react";
+import { Award, ExternalLink, Eye, ShieldCheck, X } from "lucide-react";
 import type { CertificationItem } from "@/data/portfolio";
 
 type CertificationsSectionProps = {
@@ -72,27 +72,80 @@ const CertificationsSection: FC<CertificationsSectionProps> = ({
 
   return (
     <>
-      <div className="max-w-4xl mx-auto grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {certifications.map((cert) =>
-          cert.previewSrc ? (
+      <div className="grid gap-5 md:grid-cols-3">
+        {certifications.map((cert) => {
+          const cardBody = (
+            <>
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="w-8 h-8 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center flex-shrink-0">
+                    {cert.previewSrc ? (
+                      <Award size={16} aria-hidden="true" />
+                    ) : (
+                      <ShieldCheck size={16} aria-hidden="true" />
+                    )}
+                  </div>
+                  <span className="font-mono text-[11px] text-[var(--muted)] px-2 py-0.5 bg-[var(--surface)] border border-[var(--border)]">
+                    {cert.issued}
+                  </span>
+                </div>
+
+                <h3 className="font-bold text-base text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">
+                  {cert.name}
+                </h3>
+                <p className="text-xs font-medium text-[var(--muted)] mb-3">
+                  {cert.provider}
+                </p>
+
+                {cert.summary && (
+                  <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">
+                    {cert.summary}
+                  </p>
+                )}
+
+                {cert.skills && cert.skills.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {cert.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="font-mono text-[11px] px-2 py-0.5 bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-3 border-t border-[var(--border)]">
+                <span className="text-xs font-mono font-medium text-[var(--accent)] inline-flex items-center gap-1.5">
+                  {cert.previewSrc ? (
+                    <>
+                      <Eye size={13} />
+                      {cert.ctaLabel ?? "Preview Certificate"}
+                    </>
+                  ) : (
+                    <>
+                      {cert.ctaLabel ?? "Verify Credential"}
+                      <ExternalLink size={13} />
+                    </>
+                  )}
+                </span>
+              </div>
+            </>
+          );
+
+          const sharedClass =
+            "text-left group p-5 border border-[var(--border)] bg-[var(--card-bg)] hover:border-[var(--accent)]/60 transition-colors flex flex-col justify-between";
+
+          return cert.previewSrc ? (
             <button
               key={cert.name}
               type="button"
               onClick={() => setSelected(cert)}
-              className="text-left group p-6 border border-[var(--border)] rounded-xl bg-[var(--background)] hover:border-[var(--accent)] transition-all cursor-pointer flex flex-col justify-between"
+              className={`${sharedClass} cursor-pointer`}
             >
-              <div>
-                <h3 className="font-bold text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">
-                  {cert.name}
-                </h3>
-                <p className="text-sm text-[var(--muted)] mb-4">
-                  {cert.provider}
-                </p>
-              </div>
-              <span className="text-sm font-medium text-[var(--accent)] flex items-center gap-1.5">
-                <Eye size={14} />
-                {cert.ctaLabel ?? "Preview Certificate"}
-              </span>
+              {cardBody}
             </button>
           ) : (
             <a
@@ -100,26 +153,12 @@ const CertificationsSection: FC<CertificationsSectionProps> = ({
               href={cert.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-6 border border-[var(--border)] rounded-xl bg-[var(--background)] hover:border-[var(--accent)] transition-all flex flex-col justify-between"
+              className={sharedClass}
             >
-              <div>
-                <h3 className="font-bold text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">
-                  {cert.name}
-                </h3>
-                <p className="text-sm text-[var(--muted)] mb-4">
-                  {cert.provider}
-                </p>
-              </div>
-              <span className="text-sm font-medium text-[var(--accent)] flex items-center gap-1.5">
-                {cert.ctaLabel ?? "View Certificate"}
-                <ArrowRight
-                  size={14}
-                  className="group-hover:translate-x-1 transition-transform"
-                />
-              </span>
+              {cardBody}
             </a>
-          )
-        )}
+          );
+        })}
       </div>
 
       <dialog
@@ -127,7 +166,7 @@ const CertificationsSection: FC<CertificationsSectionProps> = ({
         aria-labelledby={titleId}
         onClose={handleClose}
         {...({ closedby: "any" } as Record<string, string>)}
-        className="m-auto w-[92vw] max-w-4xl h-[85vh] rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] p-0 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs"
+        className="m-auto w-[92vw] max-w-4xl h-[85vh] border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] p-0 shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-xs"
       >
         {selected && selected.previewSrc && (
           <div className="flex flex-col h-full">
@@ -140,7 +179,7 @@ const CertificationsSection: FC<CertificationsSectionProps> = ({
                   {selected.name}
                 </h1>
                 <p className="text-xs text-[var(--muted)]">
-                  {selected.provider}
+                  {selected.provider} · {selected.issued}
                 </p>
               </div>
               <div className="flex items-center gap-3 flex-shrink-0">
@@ -148,17 +187,17 @@ const CertificationsSection: FC<CertificationsSectionProps> = ({
                   href={selected.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent)] hover:underline"
                 >
                   Open file
-                  <ExternalLink size={14} />
+                  <ExternalLink size={13} />
                 </a>
                 <form method="dialog">
                   <button
                     type="submit"
                     autoFocus
                     aria-label="Close certificate preview"
-                    className="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
+                    className="w-8 h-8 border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
                   >
                     <X size={16} />
                   </button>
@@ -172,7 +211,7 @@ const CertificationsSection: FC<CertificationsSectionProps> = ({
                 <img
                   src={selected.previewSrc}
                   alt={`${selected.name} certificate from ${selected.provider}`}
-                  className="max-h-full max-w-full object-contain rounded-lg shadow-md"
+                  className="max-h-full max-w-full object-contain shadow-md"
                 />
               </div>
             ) : (
@@ -191,4 +230,3 @@ const CertificationsSection: FC<CertificationsSectionProps> = ({
 };
 
 export default CertificationsSection;
-

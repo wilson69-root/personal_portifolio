@@ -1,70 +1,73 @@
 import { type FC } from "react";
-import { Github, ExternalLink } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 
 type ProjectCardProps = {
   title: string;
+  type: string;
   description: string;
   techStack: string[];
   githubLink: string;
   demoLink?: string;
-  image?: string;
 };
 
 const ProjectCard: FC<ProjectCardProps> = ({
   title,
+  type,
   description,
   techStack,
   githubLink,
   demoLink,
 }) => {
   return (
-    <div className="bg-[var(--card-bg)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:border-[var(--accent)]/40 hover:shadow-lg group">
-      <div className="p-6 flex flex-col h-full">
-        <h3 className="text-xl font-bold text-[var(--foreground)] mb-3 group-hover:text-[var(--accent)] transition-colors">
-          {title}
-        </h3>
+    <article className="bg-[var(--card-bg)] border border-[var(--border)] p-6 flex flex-col h-full transition-colors duration-200 hover:border-[var(--accent)]/60 group">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 bg-[var(--accent-soft)] text-[var(--accent)] font-medium">
+          {type}
+        </span>
+      </div>
 
-        <p className="text-[var(--muted)] mb-6 leading-relaxed flex-grow">
-          {description}
-        </p>
+      <h3 className="text-lg font-bold text-[var(--foreground)] mb-2 group-hover:text-[var(--accent)] transition-colors">
+        {title}
+      </h3>
 
-        <div className="mb-6">
-          <div className="flex flex-wrap gap-2">
-            {techStack.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 text-xs font-medium text-[var(--muted)] bg-[var(--background)] rounded border border-[var(--border)]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+      <p className="text-sm text-[var(--muted)] mb-5 leading-relaxed flex-grow">
+        {description}
+      </p>
 
-        <div className="mt-auto flex gap-4 pt-4 border-t border-[var(--border)]">
+      <div className="flex flex-wrap gap-1.5 mb-5">
+        {techStack.map((tech) => (
+          <span
+            key={tech}
+            className="font-mono px-2 py-0.5 text-xs text-[var(--muted)] bg-[var(--surface)] border border-[var(--border)]"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-auto flex items-center gap-5 pt-4 border-t border-[var(--border)]">
+        <a
+          href={githubLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+        >
+          <Github size={15} />
+          Source
+        </a>
+        {demoLink && (
           <a
-            href={githubLink}
+            href={demoLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
           >
-            <Github size={18} />
-            Code
+            <ExternalLink size={15} />
+            Live Demo
           </a>
-          {demoLink && (
-            <a
-              href={demoLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
-            >
-              <ExternalLink size={18} />
-              Live Demo
-            </a>
-          )}
-        </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 };
 

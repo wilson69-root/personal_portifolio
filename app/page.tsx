@@ -1,5 +1,4 @@
 import { type FC } from "react";
-import Typewriter from "@/components/Typewriter";
 import Section from "@/components/Section";
 import SkillCard from "@/components/SkillCard";
 import ProjectCard from "@/components/ProjectCard";
@@ -7,7 +6,15 @@ import Navbar from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
 import ChatWidget from "@/components/ChatWidget";
 import CertificationsSection from "@/components/CertificationsSection";
-import { Mail, Phone, Github, Linkedin, ArrowRight } from "lucide-react";
+import {
+  FileText,
+  FolderGit2,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import {
   certifications,
   experiences,
@@ -18,123 +25,157 @@ import {
 
 const HomePage: FC = () => {
   return (
-    <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
+    <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-36 pb-28 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,var(--accent)/15%,transparent)]" />
-        <div className="relative max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-sm font-medium text-[var(--muted)]">
-            <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-            Welcome to my portfolio
+      <section className="relative pt-28 pb-20 sm:pt-36 sm:pb-24 px-6 border-b border-[var(--border)] bg-tech-grid">
+        <div className="relative max-w-5xl mx-auto">
+          <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 border border-[var(--border)] bg-[var(--card-bg)] font-mono text-xs text-[var(--muted)]">
+            <span className="w-2 h-2 bg-[var(--accent)]" />
+            <span>{profile.status}</span>
           </div>
 
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--foreground)] mb-4">
             {profile.firstName}{" "}
-            <span className="gradient-text">{profile.lastName}</span>
+            <span className="headline-accent">{profile.lastName}</span>
           </h1>
 
-          <h2 className="text-xl sm:text-2xl text-[var(--muted)] mb-6 flex flex-wrap items-center gap-2">
-            <span>Hi, I&apos;m a</span>
-            <span className="text-[var(--foreground)] font-semibold border-b-2 border-[var(--accent)] pb-0.5">
-              <Typewriter text={profile.headline} speed={90} />
-            </span>
-          </h2>
-
-          <p className="text-lg text-[var(--muted)] mb-4 flex items-center gap-2">
-            <span className="text-xl">🇰🇪</span> {profile.location}
+          <p className="font-mono text-base sm:text-lg text-[var(--accent)] font-medium mb-5 flex items-center gap-1.5">
+            <span className="text-[var(--muted)]" aria-hidden="true">{"//"}</span>
+            <span>{profile.headline}</span>
+            <span
+              className="inline-block w-2 h-4 bg-[var(--accent)] animate-cursor"
+              aria-hidden="true"
+            />
           </p>
 
-          <p className="max-w-2xl text-lg text-[var(--muted)] mb-12 leading-relaxed">
-            {profile.summary}{" "}
-            <span className="text-[var(--foreground)] font-medium">
-              {profile.tagline}
-            </span>
+          <p className="max-w-2xl text-base sm:text-lg text-[var(--muted)] mb-6 leading-relaxed">
+            {profile.summary}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <p className="text-sm text-[var(--muted)] mb-8 inline-flex items-center gap-1.5 font-mono">
+            <MapPin size={14} className="text-[var(--accent)]" aria-hidden="true" />
+            <span>{profile.location}</span>
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--foreground)] text-[var(--background)] font-semibold rounded-lg hover:bg-[var(--accent)] transition-colors"
+              aria-label="View Projects"
+              title="View Projects"
+              className="icon-btn-sharp w-11 h-11 bg-[var(--foreground)] text-[var(--background)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white"
             >
-              View Projects
-              <ArrowRight size={18} />
+              <FolderGit2 size={18} />
             </a>
             <a
               href={profile.cvPath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-[var(--border)] font-semibold rounded-lg hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              aria-label="View CV"
+              title="View CV"
+              className="icon-btn-sharp w-11 h-11 border border-[var(--border)] bg-[var(--card-bg)] flex items-center justify-center text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              View CV
-              <ArrowRight size={18} />
+              <FileText size={18} />
+            </a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              title="GitHub"
+              className="icon-btn-sharp w-11 h-11 border border-[var(--border)] bg-[var(--card-bg)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent)]"
+            >
+              <Github size={18} />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+              className="icon-btn-sharp w-11 h-11 border border-[var(--border)] bg-[var(--card-bg)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent)]"
+            >
+              <Linkedin size={18} />
             </a>
           </div>
         </div>
       </section>
 
+      {/* Experience Section */}
+      <Section
+        index="01"
+        title="Experience"
+        className="bg-[var(--background)]"
+        id="experience"
+      >
+        <div className="space-y-6">
+          {experiences.map((exp) => (
+            <div
+              key={`${exp.role}-${exp.company}`}
+              className="grid md:grid-cols-[160px_1fr] gap-3 md:gap-8 p-6 border border-[var(--border)] bg-[var(--card-bg)]"
+            >
+              <div className="font-mono text-xs text-[var(--muted)] pt-1">
+                {exp.period}
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-[var(--foreground)]">
+                  {exp.role}
+                </h3>
+                <p className="text-sm font-medium text-[var(--accent)] mb-4">
+                  {exp.company}
+                </p>
+                <ul className="space-y-2 text-sm text-[var(--muted)] leading-relaxed">
+                  {exp.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span
+                        className="text-[var(--accent)] font-mono mt-0.5 select-none"
+                        aria-hidden="true"
+                      >
+                        –
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
       {/* Skills Section */}
-      <Section title="⚡ Skills" className="bg-[var(--background)]" id="skills">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
+      <Section
+        index="02"
+        title="Skills"
+        className="bg-[var(--surface)]/50 border-y border-[var(--border)]"
+        id="skills"
+      >
+        <div className="grid gap-5 sm:grid-cols-2">
           {skills.map((group) => (
             <SkillCard
               key={group.category}
               category={group.category}
+              icon={group.icon}
               items={group.items}
             />
           ))}
         </div>
       </Section>
 
-      {/* Work Experience Section */}
-      <Section
-        title="💼 Work Experience"
-        className="bg-[var(--card-bg)] border-y border-[var(--border)]"
-      >
-        <div className="max-w-3xl mx-auto space-y-6">
-          {experiences.map((exp) => (
-            <div
-              key={`${exp.role}-${exp.company}`}
-              className="border border-[var(--border)] rounded-xl p-8 bg-[var(--background)]"
-            >
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
-                <div>
-                  <h3 className="text-2xl font-bold text-[var(--foreground)] mb-1">
-                    {exp.role}
-                  </h3>
-                  <p className="text-[var(--accent)] font-medium">
-                    {exp.company}
-                  </p>
-                </div>
-                <span className="px-3 py-1 text-sm font-medium text-[var(--muted)] bg-[var(--card-bg)] rounded-md border border-[var(--border)] w-fit">
-                  {exp.period}
-                </span>
-              </div>
-              <ul className="space-y-3 text-[var(--muted)]">
-                {exp.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="text-[var(--accent)] mt-1">•</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
-
       {/* Projects Section */}
       <Section
-        title="🚀 Featured Projects"
+        index="03"
+        title="Projects"
         className="bg-[var(--background)]"
         id="projects"
       >
-        <div className="grid gap-8 md:grid-cols-2 max-w-6xl mx-auto">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((proj) => (
             <ProjectCard
               key={proj.title}
               title={proj.title}
+              type={proj.type}
               description={proj.description}
               techStack={proj.techStack}
               githubLink={proj.githubLink}
@@ -146,70 +187,78 @@ const HomePage: FC = () => {
 
       {/* Certifications Section */}
       <Section
-        title="🎓 Learning"
-        className="bg-[var(--card-bg)] border-y border-[var(--border)]"
+        index="04"
+        title="Certifications"
+        className="bg-[var(--surface)]/50 border-y border-[var(--border)]"
+        id="certifications"
       >
         <CertificationsSection certifications={certifications} />
       </Section>
 
       {/* Contact Section */}
       <Section
-        title="💬 Let's Connect"
+        index="05"
+        title="Contact"
         className="bg-[var(--background)]"
         id="contact"
       >
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="mb-12 text-lg text-[var(--muted)]">
-            Interested in collaborating or have a proposition?{" "}
-            <span className="text-[var(--foreground)] font-medium">
-              I&apos;d love to hear from you.
-            </span>
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
+        <div className="p-6 sm:p-8 border border-[var(--border)] bg-[var(--card-bg)] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="max-w-md">
+            <h3 className="text-lg font-bold text-[var(--foreground)] mb-1">
+              Let&apos;s work together
+            </h3>
+            <p className="text-sm text-[var(--muted)] leading-relaxed">
+              Open to IT support, cloud operations, and junior software
+              engineering roles. Reach out directly or ask my assistant in the
+              bottom right.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-center gap-2 px-6 py-3 border border-[var(--border)] rounded-lg font-medium hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all"
+              aria-label="Send email"
+              title={profile.email}
+              className="icon-btn-sharp w-11 h-11 bg-[var(--foreground)] text-[var(--background)] flex items-center justify-center hover:bg-[var(--accent)] hover:text-white"
             >
-              <Mail size={20} />
-              Email
+              <Mail size={18} />
             </a>
             <a
               href={`tel:${profile.phone}`}
-              className="flex items-center gap-2 px-6 py-3 border border-[var(--border)] rounded-lg font-medium hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all"
+              aria-label="Call phone"
+              title={profile.phone}
+              className="icon-btn-sharp w-11 h-11 border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <Phone size={20} />
-              Phone
+              <Phone size={18} />
             </a>
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 border border-[var(--border)] rounded-lg font-medium hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all"
+              aria-label="GitHub profile"
+              title="GitHub"
+              className="icon-btn-sharp w-11 h-11 border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <Github size={20} />
-              GitHub
+              <Github size={18} />
             </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 border border-[var(--border)] rounded-lg font-medium hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+              className="icon-btn-sharp w-11 h-11 border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <Linkedin size={20} />
-              LinkedIn
+              <Linkedin size={18} />
             </a>
           </div>
         </div>
       </Section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-[var(--border)] bg-[var(--card-bg)]">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className="text-sm text-[var(--muted)]">
-            © {new Date().getFullYear()} {profile.name}. Built with{" "}
-            <span className="text-[var(--accent)]">Next.js</span> &{" "}
-            <span className="text-[var(--accent)]">Tailwind CSS</span>.
-          </p>
+      <footer className="py-8 border-t border-[var(--border)] bg-[var(--card-bg)]">
+        <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted)] font-mono">
+          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <p>Next.js · TypeScript · Tailwind CSS</p>
         </div>
       </footer>
 
