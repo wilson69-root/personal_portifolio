@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wilson Kevin Ngatia — Personal Portfolio
+
+Personal portfolio website built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**, featuring a light/dark design system, an ATS-friendly HTML/PDF CV, and an AI portfolio assistant.
+
+## Features
+
+- **Single source of truth** for profile, skills, experience, projects, and certifications in [`data/portfolio.ts`](data/portfolio.ts).
+- **Light & dark themes** with zero-flash initialization in [`app/layout.tsx`](app/layout.tsx).
+- **AI Chat Assistant** ([`components/ChatWidget.tsx`](components/ChatWidget.tsx) + [`app/api/chat/route.ts`](app/api/chat/route.ts)) powered by Groq (`llama-3.3-70b-versatile`) with an automatic offline fallback when no API key is configured.
+- **Email actions via Resend**: visitors can ask the assistant to send a contact message to Wilson or email them a link to the CV (rate-limited and template-rendered server-side).
+- **ATS-friendly CV** served at `/cv/index.html` from [`public/cv/`](public/cv/).
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. (Optional) Configure environment variables in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```env
+   GROQ_API_KEY=your_groq_api_key
+   RESEND_API_KEY=your_resend_api_key
+   # Optional: verified sender address for Resend (defaults to onboarding@resend.dev)
+   RESEND_FROM_EMAIL="Wilson Portfolio <hello@yourdomain.com>"
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   Without `GROQ_API_KEY`, the chat assistant automatically runs in local mock mode.
 
-## Learn More
+3. Start the development server:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   Open [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Start development server
+- `npm run build` — Build for production
+- `npm run start` — Run production server
+- `npm run lint` — Run ESLint

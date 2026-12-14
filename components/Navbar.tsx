@@ -2,21 +2,23 @@
 
 import { type FC, useState } from "react";
 import { Menu, X } from "lucide-react";
-
-type NavbarProps = {
-  isDark: boolean;
-  onToggleTheme: () => void;
-};
+import { profile } from "@/data/portfolio";
 
 const navLinks = [
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#contact", label: "Contact" },
-  { href: "/cv/index.html", label: "CV", external: true },
+  { href: profile.cvPath, label: "CV", external: true },
 ];
 
-const Navbar: FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
+const Navbar: FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const toggleTheme = () => {
+    const nextDark = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", nextDark);
+    localStorage.setItem("theme", nextDark ? "dark" : "light");
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--background)]/90 backdrop-blur-md border-b border-[var(--border)] transition-colors duration-300">
@@ -25,7 +27,7 @@ const Navbar: FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
           href="#"
           className="text-xl font-bold tracking-tight text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
         >
-          WKN
+          {profile.initials}
         </a>
 
         {/* Desktop nav */}
@@ -42,22 +44,24 @@ const Navbar: FC<NavbarProps> = ({ isDark, onToggleTheme }) => {
             </a>
           ))}
           <button
-            onClick={onToggleTheme}
+            onClick={toggleTheme}
             className="w-10 h-10 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent)] transition-all"
             aria-label="Toggle theme"
           >
-            {isDark ? "☀" : "☽"}
+            <span className="hidden dark:inline" aria-hidden="true">☀</span>
+            <span className="dark:hidden" aria-hidden="true">☽</span>
           </button>
         </div>
 
         {/* Mobile menu button */}
         <div className="flex md:hidden items-center gap-2">
           <button
-            onClick={onToggleTheme}
+            onClick={toggleTheme}
             className="w-10 h-10 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--muted)]"
             aria-label="Toggle theme"
           >
-            {isDark ? "☀" : "☽"}
+            <span className="hidden dark:inline" aria-hidden="true">☀</span>
+            <span className="dark:hidden" aria-hidden="true">☽</span>
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
