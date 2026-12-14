@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wilson Kevin Ngatia | Tech Professional",
+  title: "Wilson Kevin Ngatia | Cloud & IT Systems Specialist",
   description:
-    "Portfolio of Wilson Kevin Ngatia - Aspiring IT Professional, Tech Support Specialist, and Software Developer.",
+    "Portfolio of Wilson Kevin Ngatia — AWS re/Start Graduate, CCTV & Security Systems Operator, IT Support Specialist, and Software Developer.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -24,9 +24,7 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function() {
   try {
-    var saved = localStorage.getItem("theme");
-    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (saved === "dark" || (!saved && prefersDark)) {
+    if (localStorage.getItem("theme") === "dark") {
       document.documentElement.classList.add("dark");
     }
   } catch (e) {}

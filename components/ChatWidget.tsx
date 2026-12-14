@@ -37,7 +37,8 @@ export default function ChatWidget() {
     {
       id: "1",
       role: "assistant",
-      content: "Hi! I'm Wilson's AI assistant. Ask me anything about his skills, projects, or experience! 👋",
+      content:
+        "Hi! I'm Wilson's portfolio assistant. Ask me about his AWS re/Start training, IT systems experience, or projects.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -97,7 +98,7 @@ export default function ChatWidget() {
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-none">
       <div
         className={cn(
-          "w-[350px] sm:w-[400px] h-[500px] bg-[var(--card-bg)] backdrop-blur-xl border border-[var(--border)] shadow-2xl rounded-xl overflow-hidden flex flex-col transition-all duration-300 origin-bottom-right pointer-events-auto mb-4",
+          "w-[350px] sm:w-[400px] h-[500px] bg-[var(--card-bg)] backdrop-blur-xl border border-[var(--border)] shadow-2xl overflow-hidden flex flex-col transition-all duration-300 origin-bottom-right pointer-events-auto mb-4",
           isOpen
             ? "opacity-100 scale-100 translate-y-0"
             : "opacity-0 scale-95 translate-y-4 pointer-events-none h-0 overflow-hidden"
@@ -105,13 +106,13 @@ export default function ChatWidget() {
       >
         <div className="p-4 bg-[var(--accent)] text-white flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
+            <div className="w-8 h-8 bg-white/20 flex items-center justify-center">
               <Bot size={18} />
             </div>
             <div>
               <h3 className="font-bold text-sm">Wilson&apos;s Assistant</h3>
               <p className="text-xs text-white/80 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-300 animate-pulse" />
+                <span className="w-1.5 h-1.5 bg-green-300 animate-pulse" />
                 Online
               </p>
             </div>
@@ -119,7 +120,7 @@ export default function ChatWidget() {
           <button
             onClick={() => setIsOpen(false)}
             aria-label="Close chat"
-            className="p-1.5 hover:bg-white/20 rounded-lg transition-colors"
+            className="p-1.5 hover:bg-white/20 transition-colors"
           >
             <X size={18} />
           </button>
@@ -136,7 +137,7 @@ export default function ChatWidget() {
             >
               <div
                 className={cn(
-                  "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1",
+                  "w-8 h-8 flex items-center justify-center flex-shrink-0 mt-1",
                   msg.role === "user"
                     ? "bg-[var(--muted)] text-white"
                     : "bg-[var(--accent)] text-white"
@@ -146,10 +147,10 @@ export default function ChatWidget() {
               </div>
               <div
                 className={cn(
-                  "p-3 rounded-xl text-sm",
+                  "p-3 text-sm",
                   msg.role === "user"
-                    ? "bg-[var(--accent)] text-white rounded-tr-none"
-                    : "bg-[var(--card-bg)] text-[var(--foreground)] rounded-tl-none border border-[var(--border)]"
+                    ? "bg-[var(--accent)] text-white"
+                    : "bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)]"
                 )}
               >
                 {msg.role === "assistant" ? (
@@ -164,14 +165,14 @@ export default function ChatWidget() {
           ))}
           {isLoading && (
             <div className="flex gap-3 mr-auto max-w-[85%]">
-              <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center flex-shrink-0 text-white mt-1">
+              <div className="w-8 h-8 bg-[var(--accent)] flex items-center justify-center flex-shrink-0 text-white mt-1">
                 <Bot size={16} />
               </div>
-              <div className="p-3 rounded-xl bg-[var(--card-bg)] border border-[var(--border)] rounded-tl-none">
+              <div className="p-3 bg-[var(--card-bg)] border border-[var(--border)]">
                 <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 bg-[var(--accent)] rounded-full animate-bounce [animation-delay:-0.3s]" />
-                  <span className="w-1.5 h-1.5 bg-[var(--accent)] rounded-full animate-bounce [animation-delay:-0.15s]" />
-                  <span className="w-1.5 h-1.5 bg-[var(--accent)] rounded-full animate-bounce" />
+                  <span className="w-1.5 h-1.5 bg-[var(--accent)] animate-bounce [animation-delay:-0.3s]" />
+                  <span className="w-1.5 h-1.5 bg-[var(--accent)] animate-bounce [animation-delay:-0.15s]" />
+                  <span className="w-1.5 h-1.5 bg-[var(--accent)] animate-bounce" />
                 </div>
               </div>
             </div>
@@ -188,13 +189,13 @@ export default function ChatWidget() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about my skills..."
-            className="flex-1 bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            className="flex-1 bg-[var(--background)] border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           />
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
             aria-label="Send message"
-            className="p-2.5 bg-[var(--accent)] text-white rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+            className="p-2.5 bg-[var(--accent)] text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
           >
             <Send size={18} />
           </button>
@@ -205,7 +206,7 @@ export default function ChatWidget() {
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Open chat assistant"
         className={cn(
-          "w-14 h-14 rounded-xl bg-[var(--accent)] text-white shadow-lg hover:opacity-90 transition-all duration-300 flex items-center justify-center pointer-events-auto",
+          "w-12 h-12 bg-[var(--accent)] text-white shadow-lg hover:opacity-90 transition-all duration-300 flex items-center justify-center pointer-events-auto",
           isOpen ? "scale-0 opacity-0" : "scale-100 opacity-100 hover:scale-105"
         )}
       >
