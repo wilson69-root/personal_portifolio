@@ -1,4 +1,4 @@
-import { type FC, type PropsWithChildren, forwardRef } from "react";
+import { type PropsWithChildren, forwardRef } from "react";
 import FadeIn from "./FadeIn";
 
 type SectionProps = PropsWithChildren<{
@@ -7,7 +7,7 @@ type SectionProps = PropsWithChildren<{
   id?: string;
 }>;
 
-const Section = forwardRef<HTMLDivElement, SectionProps>(
+const Section = forwardRef<HTMLElement, SectionProps>(
   ({ title, children, className = "", id }, ref) => {
     return (
       <section

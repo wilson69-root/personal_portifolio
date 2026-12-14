@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -14,6 +14,21 @@ type Message = {
   id: string;
   role: "user" | "assistant";
   content: string;
+};
+
+const markdownComponents: Components = {
+  a: (props) => (
+    <a
+      {...props}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline font-semibold hover:opacity-80"
+    />
+  ),
+  p: (props) => <p {...props} className="mb-2 last:mb-0" />,
+  ul: (props) => <ul {...props} className="list-disc pl-4 mb-2" />,
+  li: (props) => <li {...props} className="mb-1" />,
+  strong: (props) => <strong {...props} className="font-bold" />,
 };
 
 export default function ChatWidget() {
@@ -103,6 +118,7 @@ export default function ChatWidget() {
           </div>
           <button
             onClick={() => setIsOpen(false)}
+            aria-label="Close chat"
             className="p-1.5 hover:bg-white/20 rounded-lg transition-colors"
           >
             <X size={18} />
@@ -137,22 +153,7 @@ export default function ChatWidget() {
                 )}
               >
                 {msg.role === "assistant" ? (
-                  <ReactMarkdown
-                    components={{
-                      a: ({ node, ...props }: any) => (
-                        <a
-                          {...props}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline font-semibold hover:opacity-80"
-                        />
-                      ),
-                      p: ({ node, ...props }: any) => <p {...props} className="mb-2 last:mb-0" />,
-                      ul: ({ node, ...props }: any) => <ul {...props} className="list-disc pl-4 mb-2" />,
-                      li: ({ node, ...props }: any) => <li {...props} className="mb-1" />,
-                      strong: ({ node, ...props }: any) => <strong {...props} className="font-bold" />,
-                    }}
-                  >
+                  <ReactMarkdown components={markdownComponents}>
                     {msg.content}
                   </ReactMarkdown>
                 ) : (
@@ -192,6 +193,7 @@ export default function ChatWidget() {
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
+            aria-label="Send message"
             className="p-2.5 bg-[var(--accent)] text-white rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
           >
             <Send size={18} />
@@ -201,6 +203,7 @@ export default function ChatWidget() {
 
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label="Open chat assistant"
         className={cn(
           "w-14 h-14 rounded-xl bg-[var(--accent)] text-white shadow-lg hover:opacity-90 transition-all duration-300 flex items-center justify-center pointer-events-auto",
           isOpen ? "scale-0 opacity-0" : "scale-100 opacity-100 hover:scale-105"
